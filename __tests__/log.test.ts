@@ -28,3 +28,9 @@ test('splitLogChunk preserves continuation lines without a leading bracket', () 
 		'[CHAT] first\n  continuation'
 	]);
 });
+
+test('splitLogChunk ignores injected [CHAT]', () => {
+	expect(splitLogChunk('[CHAT] first [CHAT] fake message')).toEqual([
+		'[CHAT] first [CHAT] fake message'
+	]);
+});
